@@ -1,0 +1,8 @@
+# Reference VS Code extension (its own git repository)
+/vscode-markdown-todo/
+
+# WorkBuddy project data
+/.workbuddy/
+
+# Local build artifacts
+*.zip

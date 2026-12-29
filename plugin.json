@@ -1,0 +1,139 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "license": "MIT",
+  "id": "fuhongchang.markdown-todo",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "1.0.0",
+  "winc": ">=0.4.0",
+  "categories": ["tools"],
+  "permissions": [
+    { "kind": "process", "command": "python3" }
+  ],
+  "requires": [
+    {
+      "program": "python3",
+      "message": "%require.python3%"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "symbols.bullet",
+        "title": "%setting.bullet.title%",
+        "description": "%setting.bullet.description%",
+        "type": "choice",
+        "options": ["-", "*", "+"],
+        "default": "-"
+      },
+      {
+        "key": "symbols.done",
+        "title": "%setting.done.title%",
+        "description": "%setting.done.description%",
+        "type": "choice",
+        "options": ["x", "X"],
+        "default": "x"
+      }
+    ],
+    "commands": [
+      {
+        "id": "toggle-todo",
+        "title": "%command.toggleTodo%",
+        "shell": false,
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/todo.py",
+          "toggle-todo",
+          "${setting:symbols.bullet}",
+          "${setting:symbols.done}",
+          "${selection:startLine}",
+          "${selection:endLine}"
+        ],
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": { "languages": ["markdown"] }
+      },
+      {
+        "id": "toggle-done",
+        "title": "%command.toggleDone%",
+        "shell": false,
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/todo.py",
+          "toggle-done",
+          "${setting:symbols.bullet}",
+          "${setting:symbols.done}",
+          "${selection:startLine}",
+          "${selection:endLine}"
+        ],
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": { "languages": ["markdown"] }
+      },
+      {
+        "id": "decrease",
+        "title": "%command.decrease%",
+        "shell": false,
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/todo.py",
+          "decrease",
+          "${setting:symbols.bullet}",
+          "${setting:symbols.done}",
+          "${selection:startLine}",
+          "${selection:endLine}"
+        ],
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": { "languages": ["markdown"] }
+      },
+      {
+        "id": "increase",
+        "title": "%command.increase%",
+        "shell": false,
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/todo.py",
+          "increase",
+          "${setting:symbols.bullet}",
+          "${setting:symbols.done}",
+          "${selection:startLine}",
+          "${selection:endLine}"
+        ],
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": { "languages": ["markdown"] }
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+enter",
+        "command": "fuhongchang.markdown-todo.toggle-todo",
+        "language": "markdown",
+        "platforms": ["linux", "windows"]
+      },
+      {
+        "key": "cmd+enter",
+        "command": "fuhongchang.markdown-todo.toggle-todo",
+        "language": "markdown",
+        "platforms": ["macos"]
+      },
+      {
+        "key": "alt+enter",
+        "command": "fuhongchang.markdown-todo.toggle-todo",
+        "language": "markdown"
+      },
+      {
+        "key": "alt+d",
+        "command": "fuhongchang.markdown-todo.toggle-done",
+        "language": "markdown"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "plugin.name": "Markdown Todo",
+  "plugin.description": "Manage todo lists inside markdown files with ease.",
+  "require.python3": "Python 3 is required to run the todo transformations.",
+  "setting.bullet.title": "Todo bullet symbol",
+  "setting.bullet.description": "Bullet used when creating new todo items.",
+  "setting.done.title": "Todo done symbol",
+  "setting.done.description": "Character used inside [ ] to mark a todo as done.",
+  "command.toggleTodo": "Markdown Todo: Toggle Todo",
+  "command.toggleDone": "Markdown Todo: Toggle Done",
+  "command.decrease": "Markdown Todo: Decrease",
+  "command.increase": "Markdown Todo: Increase"
+}

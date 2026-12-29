@@ -1,0 +1,13 @@
+{
+  "plugin.name": "Markdown Todo",
+  "plugin.description": "轻松管理 Markdown 文件中的待办清单。",
+  "require.python3": "需要 Python 3 才能执行待办事项转换。",
+  "setting.bullet.title": "待办列表符号",
+  "setting.bullet.description": "创建新待办项时使用的列表符号。",
+  "setting.done.title": "完成标记符号",
+  "setting.done.description": "在 [ ] 中标记已完成时使用的字符。",
+  "command.toggleTodo": "Markdown Todo: 切换待办",
+  "command.toggleDone": "Markdown Todo: 切换完成状态",
+  "command.decrease": "Markdown Todo: 降低待办等级",
+  "command.increase": "Markdown Todo: 提高待办等级"
+}
