@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "type": "declarative",
   "license": "MIT",
-  "id": "fuhongchang.markdown-todo",
+  "id": "dy228a.markdown-todo",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
   "version": "1.0.0",
@@ -114,24 +114,24 @@
     "keybindings": [
       {
         "key": "ctrl+enter",
-        "command": "fuhongchang.markdown-todo.toggle-todo",
+        "command": "dy228a.markdown-todo.toggle-todo",
         "language": "markdown",
         "platforms": ["linux", "windows"]
       },
       {
         "key": "cmd+enter",
-        "command": "fuhongchang.markdown-todo.toggle-todo",
+        "command": "dy228a.markdown-todo.toggle-todo",
         "language": "markdown",
         "platforms": ["macos"]
       },
       {
         "key": "alt+enter",
-        "command": "fuhongchang.markdown-todo.toggle-todo",
+        "command": "dy228a.markdown-todo.toggle-todo",
         "language": "markdown"
       },
       {
         "key": "alt+d",
-        "command": "fuhongchang.markdown-todo.toggle-done",
+        "command": "dy228a.markdown-todo.toggle-done",
         "language": "markdown"
       }
     ]
