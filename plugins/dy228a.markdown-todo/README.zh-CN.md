@@ -5,7 +5,7 @@
 ## 依赖
 
 - Winc >= 0.4.0
-- `PATH` 中可找到 `python3`
+- `PATH` 中可找到 Python 3（Linux/macOS 为 `python3`，Windows 为 `python`）
 
 ## 安装
 

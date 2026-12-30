@@ -6,17 +6,12 @@
   "id": "dy228a.markdown-todo",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "winc": ">=0.4.0",
   "categories": ["tools"],
   "permissions": [
-    { "kind": "process", "command": "python3" }
-  ],
-  "requires": [
-    {
-      "program": "python3",
-      "message": "%require.python3%"
-    }
+    { "kind": "process", "command": "python3" },
+    { "kind": "process", "command": "python" }
   ],
   "contributes": {
     "settings": [
@@ -42,7 +37,7 @@
         "id": "toggle-todo",
         "title": "%command.toggleTodo%",
         "shell": false,
-        "command": "python3",
+        "command": { "default": "python3", "windows": "python" },
         "args": [
           "${plugin:dir}/todo.py",
           "toggle-todo",
@@ -60,7 +55,7 @@
         "id": "toggle-done",
         "title": "%command.toggleDone%",
         "shell": false,
-        "command": "python3",
+        "command": { "default": "python3", "windows": "python" },
         "args": [
           "${plugin:dir}/todo.py",
           "toggle-done",
@@ -78,7 +73,7 @@
         "id": "decrease",
         "title": "%command.decrease%",
         "shell": false,
-        "command": "python3",
+        "command": { "default": "python3", "windows": "python" },
         "args": [
           "${plugin:dir}/todo.py",
           "decrease",
@@ -96,7 +91,7 @@
         "id": "increase",
         "title": "%command.increase%",
         "shell": false,
-        "command": "python3",
+        "command": { "default": "python3", "windows": "python" },
         "args": [
           "${plugin:dir}/todo.py",
           "increase",

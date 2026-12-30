@@ -10,7 +10,9 @@ import re
 import sys
 
 
-LINE_RE = re.compile(r"^(\s*)([*+-]?)(\s*)(.*)$")
+# A bullet is only recognized when followed by whitespace, so text like
+# "**Important** buy milk" keeps its leading asterisk as content.
+LINE_RE = re.compile(r"^(\s*)(?:([*+-])(\s+))?(.*)$")
 LIST_RE = re.compile(r"^(\s*)([*+-])(\s+)(.*)$")
 TODO_BOX_RE = re.compile(r"^(\s*)([*+-])(\s+\[ \]\s*)(.*)$")
 TODO_DONE_RE = re.compile(r"^(\s*)([*+-])(\s+\[[xX]\]\s*)(.*)$")
@@ -55,8 +57,10 @@ def split_lines(text):
     """Split into lines while preserving LF / CRLF endings, without treating other Unicode separators as newlines."""
     parts = text.split("\n")
     lines = [part + "\n" for part in parts[:-1]]
-    if parts[-1]:
-        lines.append(parts[-1])
+    # Always keep the final part, even when empty: it represents the last line
+    # (e.g. an empty file, or the empty line after a trailing newline) where the
+    # caret commonly sits when adding the next todo.
+    lines.append(parts[-1])
     return lines
 
 

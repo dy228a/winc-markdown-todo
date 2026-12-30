@@ -5,7 +5,7 @@ Manage todo lists inside Markdown files with ease. A Winc declarative plugin por
 ## Requirements
 
 - Winc >= 0.4.0
-- `python3` on the `PATH`
+- Python 3 on the `PATH` (`python3` on Linux/macOS, `python` on Windows)
 
 ## Install
 
